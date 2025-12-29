@@ -1,0 +1,20 @@
+# Environment variables
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# VSCode settings
+.vscode/
+
+# Render build artifacts
+*.log
+
+# Virtual environment (if you create one)
+venv/
+env/
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,69 @@
+<h2>{{ business.business_name }} – Customer Reviews</h2>
+
+<!-- Review Form -->
+<form id="reviewForm">
+    <label>Rating:</label>
+    <select name="rating" id="rating">
+        <option value="5">⭐ 5</option>
+        <option value="4">⭐ 4</option>
+        <option value="3">⭐ 3</option>
+        <option value="2">⭐ 2</option>
+        <option value="1">⭐ 1</option>
+    </select>
+
+    <textarea id="content" placeholder="Write your review..."></textarea>
+
+    <!-- LIVE RISK SCORE -->
+    <div id="riskBox" style="display:none;">
+        <p><b>Risk Score:</b> <span id="riskScore"></span></p>
+        <p><b>Why flagged:</b></p>
+        <ul id="riskReasons"></ul>
+    </div>
+
+    <button type="submit">Submit Review</button>
+</form>
+<script>
+document.getElementById("content").addEventListener("input", function () {
+    let text = this.value;
+    let rating = document.getElementById("rating").value;
+
+    fetch("/api/risk-check", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, rating })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("riskBox").style.display = "block";
+        document.getElementById("riskScore").innerText = data.risk_score;
+
+        let reasonsBox = document.getElementById("riskReasons");
+        reasonsBox.innerHTML = "";
+
+        data.risk_reasons.forEach(r => {
+            let li = document.createElement("li");
+            li.innerText = r;
+            reasonsBox.appendChild(li);
+        });
+    });
+});
+</script>
+
+<!-- REVIEW LIST -->
+<h3>All Reviews</h3>
+<div id="reviewList">
+    {% for r in reviews %}
+        <div class="review-card">
+            <p><b>Rating:</b> {{ r.rating }}</p>
+            <p>{{ r.content }}</p>
+
+            <p><b>Risk Score:</b> {{ r.risk.risk_score }}</p>
+            <p><b>Why flagged:</b></p>
+            <ul>
+                {% for reason in r.risk.risk_reasons %}
+                    <li>{{ reason }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endfor %}
+</div>

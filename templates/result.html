@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analysis Result</title>
+    <style>
+        body { font-family: Arial; padding: 30px; }
+        .fake { color: red; }
+        .real { color: green; }
+    </style>
+</head>
+<body>
+
+<h2>🛡️ Review Analysis Result</h2>
+
+{% for r in results %}
+    <p class="{{ 'fake' if r.label == 'FAKE' else 'real' }}">
+        <b>{{ r.label }}</b> — Score: {{ r.score }}<br>
+        Reasons: {{ ", ".join(r.reasons) if r.reasons else "No risk signals" }}
+    </p>
+{% endfor %}
+
+<a href="/">← Back</a>
+
+</body>
+</html>

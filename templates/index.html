@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>AI Reputation Guard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", Arial, sans-serif;
+      background: linear-gradient(135deg, #eef3ff, #f7fbff);
+    }
+
+    /* ===================== NAVBAR ===================== */
+    header {
+      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.7);
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      width: 100%;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      z-index: 1000;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: #0b63d0;
+      letter-spacing: -0.5px;
+      cursor: pointer;
+    }
+
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #0b63d0;
+    }
+
+    /* ===================== HERO SECTION ===================== */
+    .hero {
+      text-align: center;
+      padding: 120px 20px 90px;
+      max-width: 850px;
+      margin: auto;
+      animation: fadeIn 1.3s ease;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      font-weight: 800;
+      color: #0b2e66;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #444;
+      margin-top: 0;
+      line-height: 1.7;
+    }
+
+    /* ===================== BUTTONS ===================== */
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-size: 15px;
+      margin: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.3s;
+      font-weight: 600;
+    }
+
+    .btn.primary {
+      background: #0b63d0;
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(11, 99, 208, 0.3);
+    }
+
+    .btn.primary:hover {
+      background: #084fa7;
+      box-shadow: 0 10px 22px rgba(11, 99, 208, 0.45);
+    }
+
+    .btn.secondary {
+      background: white;
+      border: 2px solid #d9e4f7;
+      color: #0b63d0;
+    }
+
+    .btn.secondary:hover {
+      background: #eef4ff;
+      border-color: #0b63d0;
+    }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      margin-top: 120px;
+      padding: 30px 0;
+      text-align: center;
+      font-size: 13px;
+      color: #777;
+      border-top: 1px solid #e6e6e6;
+    }
+
+    /* Simple Fade Animation */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header>
+    <div class="container">
+      <div class="logo">AI Reputation Guard</div>
+
+      <nav>
+        <!-- Business -->
+        <a href="{{ url_for('signup') }}">Create Account</a>
+        <a href="{{ url_for('business_login_page') }}">Business Login</a>
+
+        <!-- Admin -->
+        <a href="{{ url_for('admin_login_page') }}">Admin Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== HERO SECTION ===================== -->
+  <section class="hero">
+    <h1>Protect Your Business Reputation With AI</h1>
+    <p>
+      AI Reputation Guard helps businesses detect fake reviews, respond professionally, 
+      and build trust with customers — all automatically.
+    </p>
+
+    <div class="actions">
+      <a href="{{ url_for('signup') }}" class="btn primary">Get Started</a>
+      <a href="{{ url_for('business_login_page') }}" class="btn secondary">Business Login</a>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    © {{ 2025 }} AI Reputation Guard · All rights reserved
+  </footer>
+
+</body>
+
+</html>

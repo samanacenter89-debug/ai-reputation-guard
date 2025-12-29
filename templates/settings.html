@@ -1,0 +1,103 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Business Settings</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 26px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+      margin-bottom: 5px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      background: #0b63d0;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #084a9b;
+    }
+
+    .back-link {
+      text-decoration: none;
+      font-size: 14px;
+      color: #0b63d0;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <h1>Business Settings</h1>
+
+  <a class="back-link" href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+
+  <div class="card">
+    <form action="{{ url_for('update_business_settings') }}" method="POST">
+
+      <label>Business Name</label>
+      <input type="text" name="business_name" 
+        value="{{ business.business_name or '' }}" placeholder="Enter business name">
+
+      <label>Email</label>
+      <input type="email" name="email"
+        value="{{ business.email or '' }}" placeholder="Enter email">
+
+      <label>Phone</label>
+      <input type="text" name="phone"
+        value="{{ business.phone or '' }}" placeholder="Enter phone number">
+
+      <label>Address</label>
+      <textarea name="address" placeholder="Enter address">{{ business.address or '' }}</textarea>
+
+      <button type="submit">Save Settings</button>
+
+    </form>
+  </div>
+
+</div>
+</body>
+</html>

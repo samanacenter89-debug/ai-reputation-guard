@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Reputation Guard • Dashboard</title>
+
+<style>
+    body { font-family: Inter, sans-serif; background:#f5f7fa; margin:0; padding:20px; }
+    .container { max-width:900px; margin:auto; }
+
+    h2 { font-size:24px; margin-bottom:15px; font-weight:700; }
+
+    .card {
+        background:#fff;
+        padding:18px;
+        border-radius:12px;
+        box-shadow:0 2px 6px rgba(0,0,0,0.08);
+        margin-bottom:25px;
+    }
+
+    textarea, input {
+        width:100%;
+        padding:12px;
+        border:1px solid #ccc;
+        border-radius:8px;
+        margin-bottom:10px;
+        font-size:15px;
+    }
+
+    button {
+        padding:10px 20px;
+        background:#1976d2;
+        color:white;
+        border:none;
+        border-radius:8px;
+        cursor:pointer;
+        font-size:15px;
+        font-weight:600;
+        margin-top:12px;
+        margin-bottom:12px;
+    }
+    button:hover { background:#1258a8; }
+
+    .output-box {
+        background:#f0f4ff;
+        padding:15px;
+        border-radius:10px;
+        margin-top:10px;
+        border:1px solid #d3ddff;
+    }
+    .success-box {
+        background:#e8ffe8;
+        padding:15px;
+        border-radius:10px;
+        margin-top:15px;
+        color:#0a7a0a;
+        border:1px solid #b9efb9;
+        font-weight:600;
+    }
+
+    .badge { padding:4px 10px; border-radius:5px; font-size:13px; font-weight:bold; }
+    .low { background:#e6ffe6; color:#008000; }
+    .medium { background:#fff3cd; color:#a66c00; }
+    .high { background:#ffe6e6; color:#b30000; }
+
+    .history-item { border-bottom:1px solid #eee; padding:15px 0; }
+</style>
+
+
+<script>
+/* -------------------------------
+    1) ANALYZE REVIEW
+---------------------------------*/
+async function analyzeReview() {
+    let text = reviewInput.value.trim();
+    let rating = ratingInput.value;
+
+    if (!text) return alert("Enter review!");
+
+    analyzeBtn.innerText = "Analyzing...";
+    analyzeBtn.disabled = true;
+
+    let res = await fetch("/analyze-review", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, rating })
+    });
+
+    let data = await res.json();
+
+    analyzeBtn.innerText = "Analyze";
+    analyzeBtn.disabled = false;
+
+    if (data.error) return alert(data.error);
+
+    window.lastReview = {
+        content: text,
+        rating: rating,
+        risk: data.risk,
+        ai_reply: ""
+    };
+
+    let cls = data.risk.risk_level;
+
+    analysisResult.innerHTML = `
+        <div class="output-box">
+            <p><b>Risk Score:</b> ${data.risk.risk_score}/100</p>
+            <p><b>Risk Level:</b>
+                <span class="badge ${cls}">${data.risk.risk_level.toUpperCase()}</span>
+            </p>
+            <p><b>Why Flagged:</b></p>
+            <ul>${data.risk.risk_reasons.map(r => `<li>${r}</li>`).join("")}</ul>
+        </div>
+    `;
+}
+
+
+
+/* -------------------------------
+    2) GENERATE AI REPLY
+---------------------------------*/
+async function generateReply() {
+    if (!window.lastReview) return alert("Analyze review first.");
+
+    replyBtn.innerText = "Generating...";
+    replyBtn.disabled = true;
+
+    let res = await fetch("/ai/reply-temp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ 
+            text: window.lastReview.content,
+            rating: window.lastReview.rating
+        })
+    });
+
+    let data = await res.json();
+
+    replyBtn.innerText = "Generate AI Reply";
+    replyBtn.disabled = false;
+
+    replyBox.innerHTML = `<div class="output-box">${data.reply}</div>`;
+
+    window.lastReview.ai_reply = data.reply;
+}
+
+
+
+/* -------------------------------
+    3) SAVE REVIEW
+---------------------------------*/
+async function saveReview() {
+    if (!window.lastReview) return alert("Analyze first.");
+
+    let res = await fetch("/save-manual-review", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(window.lastReview)
+    });
+
+    let data = await res.json();
+
+    if (data.success) {
+        saveMessage.innerHTML = `
+            <div class="success-box">
+                ✅ Review saved successfully!
+            </div>
+        `;
+        setTimeout(() => location.reload(), 1200);
+    }
+}
+
+
+
+/* -------------------------------
+    4) ADD FEEDBACK
+---------------------------------*/
+async function submitFeedback() {
+    let name = fbName.value.trim();
+    let phone = fbPhone.value.trim();
+    let msg = fbMsg.value.trim();
+
+    if (!name || !phone) return alert("Name & phone required.");
+
+    let res = await fetch("/add-feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, phone, message: msg })
+    });
+
+    let data = await res.json();
+
+    if (data.success) {
+        feedbackMessage.innerHTML = `
+            <div class="success-box">
+                ✅ Thank you for your precious suggestion!
+            </div>
+        `;
+
+        fbName.value = fbPhone.value = fbMsg.value = "";
+    }
+}
+</script>
+
+</head>
+
+<body>
+<div class="container">
+
+    <h2>{{ business.business_name }} — Dashboard</h2>
+
+
+    <!-- REVIEW INPUT -->
+    <div class="card">
+        <h3>Paste Customer Review</h3>
+
+        <textarea id="reviewInput" rows="3" placeholder="Paste customer review..."></textarea>
+        <input id="ratingInput" type="number" min="1" max="5" placeholder="Rating (1–5)">
+
+        <button id="analyzeBtn" onclick="analyzeReview()">Analyze</button>
+        <div id="analysisResult"></div>
+
+        <button id="replyBtn" onclick="generateReply()">Generate AI Reply</button>
+        <div id="replyBox"></div>
+
+        <button onclick="saveReview()">Save Review</button>
+        <div id="saveMessage"></div>
+    </div>
+
+
+    <!-- FEEDBACK FORM -->
+    <div class="card">
+        <h3>Internal Feedback</h3>
+
+        <input id="fbName" placeholder="Your Name">
+        <input id="fbPhone" placeholder="Phone Number">
+        <textarea id="fbMsg" placeholder="Suggestions..."></textarea>
+
+        <button onclick="submitFeedback()">Submit Feedback</button>
+        <div id="feedbackMessage"></div>
+    </div>
+
+
+    <!-- HISTORY -->
+    <div class="card">
+        <h3>Review History</h3>
+
+        {% for r in reviews %}
+        <div class="history-item">
+            <p><b>Review:</b> {{ r.content }}</p>
+            <p><b>Rating:</b> {{ r.rating }} ⭐</p>
+
+            <span class="badge {{ r.risk.risk_level }}">
+                {{ r.risk.risk_level|upper }} ({{ r.risk.risk_score }})
+            </span>
+
+            <p><b>Why Flagged:</b> {{ r.risk.risk_reasons }}</p>
+
+            {% if r.ai_reply %}
+                <p><b>AI Reply:</b> {{ r.ai_reply }}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+</body>
+</html>

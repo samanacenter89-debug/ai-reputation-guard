@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Submit a Lead — AI Reputation Guard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+  <style>
+    .box {
+      width: 420px;
+      margin: 40px auto;
+      padding: 25px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      background: #fafafa;
+    }
+    input, textarea, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: black;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    #msg {
+      display: none;
+      margin-top: 15px;
+      padding: 10px;
+      background: #d4edda;
+      border: 1px solid #c3e6cb;
+      color: #155724;
+      border-radius: 6px;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>Submit a Lead</h2>
+
+  <form id="leadForm">
+    <!-- REQUIRED by backend -->
+    <input
+      type="hidden"
+      name="business_id"
+      value="sonalreputationguard"
+    >
+
+    <input
+      name="email"
+      placeholder="Contact Email"
+      required
+    >
+
+    <textarea
+      name="message"
+      placeholder="Message (optional)"
+      rows="4"
+    ></textarea>
+
+    <button type="submit" onclick="this.innerText='Submitting...'; this.disabled=true;">
+  Submit Lead
+</button>
+
+  </form>
+
+  <div id="msg">✅ Lead submitted successfully!</div>
+</div>
+
+<script>
+  const form = document.getElementById("leadForm");
+  const msg = document.getElementById("msg");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const data = new FormData(form);
+
+    const res = await fetch("/lead", {
+      method: "POST",
+      body: data
+    });
+
+    const out = await res.json();
+
+    if (out.success) {
+      msg.style.display = "block";
+      form.reset();
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Submit Review (Simulate)</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<h2>Simulate Incoming Review</h2>
+
+{% if success %}
+    <p><strong>Stored.</strong></p>
+    <p>Detected fake: {{ detected_fake }}</p>
+    <p>Risk level: {{ risk }}</p>
+    <h3>Auto-reply (preview)</h3>
+    <div style="background:#fff;padding:12px;border-radius:6px;">
+        {{ reply }}
+    </div>
+    <p><a href="{{ url_for('submit_review') }}">Submit another</a></p>
+    <p><a href="{{ url_for('admin') }}">Go to Admin</a></p>
+{% else %}
+    <form method="POST">
+        <label>Source (e.g. Google)</label><br>
+        <input name="source" placeholder="Google"><br><br>
+
+        <label>Reviewer name</label><br>
+        <input name="reviewer_name" placeholder="Name"><br><br>
+
+        <label>Rating (1-5)</label><br>
+        <input name="rating" type="number" min="1" max="5" value="5"><br><br>
+
+        <label>Content</label><br>
+        <textarea name="content" rows="4" cols="40" placeholder="Write review text..."></textarea><br><br>
+
+        <button type="submit">Submit Review</button>
+    </form>
+    <p><a href="{{ url_for('admin') }}">Go to Admin</a></p>
+{% endif %}
+</body>
+</html>

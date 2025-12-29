@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Thank You — AI Reputation Guard</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fb;
+      padding: 40px 15px;
+    }
+
+    .card {
+      max-width: 520px;
+      margin: auto;
+      background: #ffffff;
+      padding: 32px;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    }
+
+    .icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .business {
+      margin-top: 12px;
+      font-weight: bold;
+      color: #0b63d0;
+      font-size: 16px;
+    }
+
+    .actions {
+      margin-top: 26px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      background: #0b63d0;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 14px;
+      margin: 6px;
+    }
+
+    .btn.secondary {
+      background: #eef2f8;
+      color: #333;
+    }
+
+    .footer {
+      margin-top: 28px;
+      font-size: 12px;
+      color: #888;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <div class="icon">✅</div>
+
+    <h2>Submission Successful</h2>
+
+    <p>
+      Thank you for taking the time to share your feedback.
+      Your response has been recorded successfully.
+    </p>
+
+    {% if business %}
+      <div class="business">
+        {{ business.business_name }}
+      </div>
+    {% endif %}
+
+    <div class="actions">
+      <a href="{{ url_for('index') }}" class="btn">
+        Go to Home
+      </a>
+
+      {% if business %}
+        <a href="{{ url_for('public_review', business_id=business.business_id) }}"
+           class="btn secondary">
+          Submit Another Review
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="footer">
+      Powered by AI Reputation Guard
+    </div>
+  </div>
+
+</body>
+</html>

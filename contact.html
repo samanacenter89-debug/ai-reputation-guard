@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #1a1a2e;
+      color: white;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .box {
+      text-align: center;
+    }
+
+    a {
+      color: #e94560;
+      text-decoration: none;
+    }
+
+    .contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 280px;
+  margin-top: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  font-size: 14px;
+}
+
+.contact-form textarea {
+  resize: none;
+  height: 80px;
+}
+
+.contact-form button {
+  padding: 12px;
+  border-radius: 20px;
+  border: none;
+  background-color: #e94560;
+  color: white;
+  cursor: pointer;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="box">
+   <h1>
+    Request Early Access
+    <p>Get notified when AI Reputation Guard launches.</p>
+
+  </h1>
+
+    
+ <form class="contact-form" id="contactForm">
+ <p id="successMsg" style="display:none; color:#4cd137; margin-top:10px;">
+  ✅ Thanks! You’re on the early access list.
+</p>
+fd
+
+  <input type="text" placeholder="Business Name" required>
+  <input type="email" placeholder="Work Email" required>
+  <textarea placeholder="What problem are you facing with reviews?" required></textarea>
+  <button type="submit">Request Access</button>
+
+</form>
+
+    <a href="index.html">← Back to Home</a>
+  </div>
+</body>
+<script>
+  const form = document.getElementById("contactForm");
+  const msg = document.getElementById("successMsg");
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    msg.style.display = "block";
+    form.reset();
+  });
+</script>
+
+</html>
